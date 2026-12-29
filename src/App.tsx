@@ -245,7 +245,7 @@ function MarketingPage() {
           </div>
           <div className="feature">
             <h3>Open Source</h3>
-            <p>Every line of code is public. Trust through transparency.</p>
+            <p>Most of our code is public, and you can read it. Trust through transparency.</p>
           </div>
         </section>
       </main>
