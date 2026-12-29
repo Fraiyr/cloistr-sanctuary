@@ -64,8 +64,10 @@ shared header and footer components themselves; writing Privacy and Terms text.
 ### SN-S: signed-out landing page
 
 - SN-S1. WHEN a signed-out visitor opens `/` THE SYSTEM SHALL show the heading
-  "Freedom as a Service" and the service cards Identity, Space, Stash, Pages,
-  Relay and Discovery, in that order. GAP
+  "Freedom as a Service" and the service cards Identity, Space, Email, Stash,
+  Pages, Tasks, Vault, Relay and Discovery, in that order (every live app in
+  the app menu, named as the app names itself). Test: `src/App.test.tsx` /
+  SN-S1
 - SN-S2. Each card except Relay SHALL link to that service's address from
   `/config.js` `services`, and each of those addresses SHALL answer HTTP 200 on
   the live site. GAP (the link); the live answer is checked by the walk.
@@ -91,8 +93,8 @@ shared header and footer components themselves; writing Privacy and Terms text.
 - SN-N2. The page SHALL give a newcomer one clear first step (create an
   account), visible without scrolling at 390 px and at 1400 px. GAP
 - SN-N3. Card and feature text SHALL use no protocol term a newcomer would
-  have to look up (NIP numbers, "Blossom", "inbox/outbox") unless the same
-  sentence explains it. GAP
+  have to look up (NIP numbers, "Blossom", "inbox/outbox", "Nostr-native")
+  unless the same sentence explains it. Test: `src/App.test.tsx` / SN-N3
 - SN-N4. The Sign In dialog SHALL offer a way to create an account, labelled
   so a newcomer recognises it. Owned by @cloistr/ui; checked here by the walk.
   GAP

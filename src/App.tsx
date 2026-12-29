@@ -34,7 +34,7 @@ function svcUrl(id: string): string {
 const FEATURED: Service = {
   id: 'space',
   name: 'Space',
-  description: 'Your Nostr social feed — posts, communities, and the people you follow.',
+  description: 'Your social feed: posts from the people you follow.',
   url: svcUrl('space'),
   icon: '💬',
 }
@@ -43,18 +43,21 @@ const WORKSPACE_SERVICES: Service[] = [
   { id: 'tasks',      name: 'Tasks',      description: 'Task management',          url: svcUrl('tasks'),      icon: '✅' },
   { id: 'pages',      name: 'Pages',      description: 'Websites and blogs',       url: svcUrl('pages'),      icon: '🌐' },
   { id: 'stash',      name: 'Stash',      description: 'Encrypted file storage',   url: svcUrl('stash'),      icon: '📁' },
-  { id: 'email',      name: 'Email',      description: 'Your @cloistr.xyz email',  url: svcUrl('email'),      icon: '✉️' },
+  { id: 'email',      name: 'Email',      description: 'Email at your @cloistr.xyz address', url: svcUrl('email'),      icon: '✉️' },
   { id: 'vault',      name: 'Vault',      description: 'Secrets and credentials',  url: svcUrl('vault'),      icon: '🔒' },
   { id: 'me',         name: 'Identity',   description: 'Your profile and address', url: svcUrl('me'),         icon: '🔑' },
 ]
 
 const LANDING_SERVICES: Service[] = [
-  { id: 'me',         name: 'Identity',   description: 'Your @cloistr.xyz address—NIP-05 verification, Lightning payments, and the key to everything else.', url: svcUrl('me'),         icon: '🔑' },
-  { id: 'space',      name: 'Space',      description: 'Your Nostr home. Follow people, join communities, and never miss a note from the people who matter.',  url: svcUrl('space'),      icon: '💬' },
-  { id: 'stash',      name: 'Stash',      description: 'Encrypted file storage powered by Blossom. Upload, organize, and share—your files, your rules.',       url: svcUrl('stash'),      icon: '📁' },
-  { id: 'pages',      name: 'Pages',      description: 'Build and publish websites and blogs. Your content, your domain, powered by Nostr.',                    url: svcUrl('pages'),      icon: '🌐' },
-  { id: 'relay',      name: 'Relay',      description: 'Your personal Nostr relay with inbox/outbox support. Control who can reach you.',                      url: svcUrl('relay'),      icon: '📡' },
-  { id: 'discover',   name: 'Discovery',  description: 'Find the right relays for you. Compare speed, uptime, and policies across hundreds of relays.',         url: svcUrl('discover'),   icon: '🔍' },
+  { id: 'me',         name: 'Identity',   description: 'Your @cloistr.xyz address: a name people can find you by, and a way to receive Bitcoin tips over Lightning.', url: svcUrl('me'),         icon: '🔑' },
+  { id: 'space',      name: 'Space',      description: 'Your social feed. Follow people and never miss a post from the ones who matter.',  url: svcUrl('space'),      icon: '💬' },
+  { id: 'email',      name: 'Email',      description: 'Email at your @cloistr.xyz address, in your browser.', url: svcUrl('email'), icon: '✉️' },
+  { id: 'stash',      name: 'Stash',      description: 'Files encrypted on your device before upload. Organize them in folders and share them with people you choose.',       url: svcUrl('stash'),      icon: '📁' },
+  { id: 'pages',      name: 'Pages',      description: 'Build and publish websites and blogs, signed with your key so they stay yours.',                    url: svcUrl('pages'),      icon: '🌐' },
+  { id: 'tasks',      name: 'Tasks',      description: 'Keep track of your tasks and habits, on lists and boards.', url: svcUrl('tasks'), icon: '✅' },
+  { id: 'vault',      name: 'Vault',      description: 'A password manager. Your passwords are encrypted on your device before they are saved.', url: svcUrl('vault'), icon: '🔒' },
+  { id: 'relay',      name: 'Relay',      description: 'The server that stores and passes on your posts and messages. Add this address to any Nostr app.',                      url: svcUrl('relay'),      icon: '📡' },
+  { id: 'discover',   name: 'Discovery',  description: 'Find relays that suit you. Compare speed, uptime and rules across thousands of them.',         url: svcUrl('discover'),   icon: '🔍' },
 ]
 
 if (!relayAddress) missing.add('relayUrl')
@@ -192,8 +195,18 @@ function MarketingPage() {
           <h1 className="hero-title">Freedom as a Service</h1>
           <p className="hero-subtitle">
             Your sanctuary in the decentralized web. Own your identity, your data,
-            and your digital life with Nostr-native productivity tools.
+            and your digital life with everyday apps built on Nostr.
           </p>
+          <div className="newcomer">
+            <p className="newcomer-text">
+              <strong>New to Nostr?</strong> Nostr is an open network where your account is a
+              key that you hold, not a login a company can take away. One key signs you in to
+              every app below, and to other Nostr apps too.
+            </p>
+            <ServiceLink href={svcUrl('me') && `${svcUrl('me')}/register`} className="cta-button newcomer-button">
+              Create your free account
+            </ServiceLink>
+          </div>
         </section>
 
         <section className="services">
@@ -214,7 +227,7 @@ function MarketingPage() {
         <section className="cta-section">
           <h2 className="cta-title">Ready to Take Control?</h2>
           <p className="cta-subtitle">
-            Get your @cloistr.xyz address and join thousands who own their digital identity.
+            Get your @cloistr.xyz address and take your identity with you across Nostr.
           </p>
           <ServiceLink href={svcUrl('me') && `${svcUrl('me')}/register`} className="cta-button">
             Claim Your @cloistr.xyz Address
@@ -223,12 +236,12 @@ function MarketingPage() {
 
         <section className="features">
           <div className="feature">
-            <h3>Zero-Knowledge</h3>
-            <p>End-to-end encryption. We can't read your data even if we wanted to.</p>
+            <h3>Encrypted on Your Device</h3>
+            <p>Stash files and Vault passwords are encrypted on your device before upload.</p>
           </div>
           <div className="feature">
             <h3>Portable</h3>
-            <p>Export everything anytime. Host it yourself if you prefer.</p>
+            <p>Your identity is a Nostr key you can use in other apps. Host Cloistr yourself if you prefer.</p>
           </div>
           <div className="feature">
             <h3>Open Source</h3>

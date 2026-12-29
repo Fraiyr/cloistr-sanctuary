@@ -69,11 +69,11 @@ afterEach(() => {
 })
 
 describe('signed-out landing page', () => {
-  it('SN-S1 shows the heading and the six service cards in order', async () => {
+  it('SN-S1 shows the heading and the nine service cards in order', async () => {
     await renderApp()
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Freedom as a Service')
     const names = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
-    expect(names.slice(0, 6)).toEqual(['Identity', 'Space', 'Stash', 'Pages', 'Relay', 'Discovery'])
+    expect(names.slice(0, 9)).toEqual(['Identity', 'Space', 'Email', 'Stash', 'Pages', 'Tasks', 'Vault', 'Relay', 'Discovery'])
   })
 
   it('SN-S2 links every card except Relay to its configured address', async () => {
@@ -81,6 +81,7 @@ describe('signed-out landing page', () => {
     const want: Record<string, string> = {
       Identity: FULL.services.me, Space: FULL.services.space, Stash: FULL.services.stash,
       Pages: FULL.services.pages, Discovery: FULL.services.discover,
+      Email: FULL.services.email, Tasks: FULL.services.tasks, Vault: FULL.services.vault,
     }
     for (const [name, href] of Object.entries(want)) {
       const card = screen.getByRole('heading', { level: 3, name }).closest('a')
@@ -122,6 +123,29 @@ describe('signed-out landing page', () => {
     const { container } = await renderApp()
     expect(container.textContent).not.toMatch(RETIRED)
     for (const a of container.querySelectorAll('a')) expect(a.getAttribute('href') ?? '').not.toMatch(RETIRED)
+  })
+})
+
+describe('someone who has never heard of Nostr', () => {
+  const before = (a: Node, b: Node) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
+
+  it('SN-N1 explains Nostr in plain words above the service cards', async () => {
+    await renderApp()
+    const intro = screen.getByText(/Nostr is an open network/)
+    expect(intro.textContent).toMatch(/key that you hold/)
+    expect(before(intro, screen.getByRole('heading', { level: 3, name: 'Identity' }))).toBe(true)
+  })
+
+  it('SN-N2 offers account creation before the service cards', async () => {
+    await renderApp()
+    const button = screen.getByRole('link', { name: 'Create your free account' })
+    expect(button.getAttribute('href')).toBe(`${FULL.services.me}/register`)
+    expect(before(button, screen.getByRole('heading', { level: 3, name: 'Identity' }))).toBe(true)
+  })
+
+  it('SN-N3 card and feature text uses no unexplained protocol terms', async () => {
+    const { container } = await renderApp()
+    expect(container.textContent).not.toMatch(/NIP-\d|Blossom|inbox\/outbox|Nostr-native/i)
   })
 })
 
