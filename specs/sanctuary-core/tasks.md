@@ -72,6 +72,16 @@ Signed in with the shared test account. Results per requirement:
   1200x630. Built image with no settings: og:url "/", og:image
   "/og-image.png", no cloistr.xyz host in the page;
   `scripts/test-config-fail-closed.sh` 0 FAIL.
+- [x] T5b. Startup guard (review of !104): the image refuses to start when
+  CLOISTR_APP_URL is unset, ends in "/", or is not http(s), so a deployment
+  cannot advertise a broken preview address. og:image:alt is the approved page
+  description, verbatim.
+  Evidence: `scripts/test-config-fail-closed.sh` on the published image:
+  "FAIL refuses to start without CLOISTR_APP_URL", "FAIL refuses a
+  CLOISTR_APP_URL ending in /". On the built image: 0 FAIL; log line
+  "sanctuary: CLOISTR_APP_URL is not set ... Refusing to start." Live
+  production and staging both set it (config.js appUrl https://cloistr.xyz
+  and https://staging.cloistr.xyz, 2026-12-29).
 - [ ] T6. Newcomer block, create-account button above the cards, plain card
   text and the three feature lines from !102 (SN-N1 to N3, SN-S6), in one
   draft MR replacing !102.

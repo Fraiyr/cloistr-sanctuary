@@ -28,6 +28,10 @@ COPY --from=builder /app/dist /usr/share/nginx/html
 # in /etc/nginx/templates/ before starting nginx
 COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 
+# Startup guard: refuse to start without a valid CLOISTR_APP_URL. The file is
+# executable in git, and COPY keeps that mode.
+COPY docker/05-require-app-url.sh /docker-entrypoint.d/05-require-app-url.sh
+
 # Runtime addresses, written into /config.js at container start. Deliberately
 # EMPTY: every deployment must set them (cloistr-config does for production).
 # A default here once meant a staging deployment that missed one silently sent
