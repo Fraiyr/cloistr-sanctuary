@@ -26,6 +26,10 @@ server {
     # SPA fallback - serve index.html for all routes
     # CRITICAL: No caching for HTML to ensure fresh JS bundle references
     location / {
+        # Link preview addresses in index.html (specs/sanctuary-core SN-O3).
+        # Empty CLOISTR_APP_URL leaves a relative path, never a fixed host.
+        sub_filter '__CLOISTR_APP_URL__' '${CLOISTR_APP_URL}';
+        sub_filter_once off;
         add_header Cache-Control "no-cache, no-store, must-revalidate";
         add_header Pragma "no-cache";
         add_header Expires "0";

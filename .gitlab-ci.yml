@@ -1,4 +1,5 @@
 stages:
+  - test
   - build
   - smoke
 
@@ -9,6 +10,28 @@ include:
   - project: 'coldforge/ci-templates'
     ref: main
     file: '/templates/frontend-smoke.yml'
+
+# Component tests (src/App.test.tsx, specs/sanctuary-core). Runner and
+# infrastructure faults are retried; a failing script, including a failing
+# test, is not.
+test:
+  stage: test
+  image: node:22.23.3-alpine
+  retry:
+    max: 2
+    when: [runner_system_failure, stuck_or_timeout_failure, api_failure, scheduler_failure, unknown_failure]
+  timeout: 20 minutes
+  variables:
+    CI: "true"
+  before_script:
+    - corepack enable && corepack prepare pnpm@10.29.3 --activate
+    - pnpm install --frozen-lockfile
+  script:
+    - pnpm test
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH =~ /^renovate\//
 
 # Build via the shared template. It carries the branch rules (default branch +
 # merge_request + renovate/*) and pushes :latest only on the default branch, so

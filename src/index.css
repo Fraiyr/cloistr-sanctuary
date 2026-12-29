@@ -159,6 +159,9 @@ a:hover {
 }
 
 .relay-copy {
+  /* 44 px is the WCAG 2.5.5 target size (specs/sanctuary-core SN-U3). */
+  min-height: 44px;
+  min-width: 44px;
   padding: 0.4rem 0.8rem;
   border: 1px solid var(--cloistr-primary);
   border-radius: var(--cloistr-radius-sm, 6px);
