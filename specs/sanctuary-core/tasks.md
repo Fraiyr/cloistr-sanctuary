@@ -96,5 +96,13 @@ Signed in with the shared test account. Results per requirement:
   twitter:card summary_large_image; /robots.txt 200 text/plain; no console
   errors. Signed in (test account, 390 px, measured after "Welcome back"):
   View profile 44 px, workspace cards 68 px, featured Space 156 px.
+- [x] T9. `/version.json` (commit, ref, pipeline, builtAt), served no-store, so
+  a deploy can be checked against the commit it serves (nightly audit
+  2026-12-29). Same plugin and check as cloistr-me-ui.
+  Evidence: `scripts/version-json-check.cjs` against live cloistr.xyz: FAIL
+  (the app page comes back, not JSON). Against the built image: PASS, names the
+  commit, Cache-Control no-store; the existing smoke and fail-closed checks
+  still pass on that image.
+- [ ] T8 for T9. Re-check /version.json on the live site after deploy.
 - [ ] T8 for T6 (wording, !105 and draft !106).
   Blocked: !105 not merged yet; !106 waits on the operator.
