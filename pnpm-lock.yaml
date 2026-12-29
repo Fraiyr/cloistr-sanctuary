@@ -24,6 +24,9 @@ importers:
         specifier: ^18.3.1
         version: 18.3.1(react@18.3.1)
     devDependencies:
+      '@cloistr/vite-config':
+        specifier: ^0.2.1
+        version: 0.2.1(@vitejs/plugin-react@4.7.0(vite@7.3.7(@types/node@24.19.2)))(vite@7.3.7(@types/node@24.19.2))
       '@testing-library/dom':
         specifier: ^10.4.2
         version: 10.4.2
@@ -175,6 +178,12 @@ packages:
       '@cloistr/auth': ^0.2.0 || ^0.3.0 || ^0.4.0 || ^0.5.0 || ^0.6.0 || ^0.7.0 || ^1.0.0 || ^2.0.0
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
+
+  '@cloistr/vite-config@0.2.1':
+    resolution: {integrity: sha1-82odjYHSniQHSBtKw0HUcGwTuG0=, tarball: https://git.aegis-hq.xyz/api/v4/projects/178/packages/npm/@cloistr/vite-config/-/@cloistr/vite-config-0.2.1.tgz}
+    peerDependencies:
+      '@vitejs/plugin-react': ^4.7.0
+      vite: ^5.0.0 || ^6.0.0 || ^7.0.0
 
   '@csstools/color-helpers@5.1.0':
     resolution: {integrity: sha512-S11EXWJyy0Mz5SYvRmY8nJYTFFd1LCNV+7cXyAgQtOOuzb4EsgfqDufL+9esx72/eLhsRdGZwaldu/h+E4t4BA==}
@@ -1413,6 +1422,11 @@ snapshots:
       qrcode: 1.5.4
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
+
+  '@cloistr/vite-config@0.2.1(@vitejs/plugin-react@4.7.0(vite@7.3.7(@types/node@24.19.2)))(vite@7.3.7(@types/node@24.19.2))':
+    dependencies:
+      '@vitejs/plugin-react': 4.7.0(vite@7.3.7(@types/node@24.19.2))
+      vite: 7.3.7(@types/node@24.19.2)
 
   '@csstools/color-helpers@5.1.0': {}
 

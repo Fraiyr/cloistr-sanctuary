@@ -17,6 +17,14 @@ server {
         return 200 'window.__CLOISTR_CONFIG__={"relayUrl":"${CLOISTR_RELAY_URL}","blossomUrl":"${CLOISTR_BLOSSOM_URL}","discoveryUrl":"${CLOISTR_DISCOVERY_URL}","signerUrl":"${CLOISTR_SIGNER_URL}","appUrl":"${CLOISTR_APP_URL}","environment":"${CLOISTR_ENVIRONMENT}","baseDomain":"${CLOISTR_BASE_DOMAIN}","services":{"space":"${CLOISTR_SVC_SPACE}","tasks":"${CLOISTR_SVC_TASKS}","pages":"${CLOISTR_SVC_PAGES}","stash":"${CLOISTR_SVC_STASH}","email":"${CLOISTR_SVC_EMAIL}","vault":"${CLOISTR_SVC_VAULT}","me":"${CLOISTR_SVC_ME}","relay":"${CLOISTR_SVC_RELAY}","discover":"${CLOISTR_SVC_DISCOVER}"}};';
     }
 
+    # Which build this is (dist/version.json, written at build time). Exact
+    # match and no-store: a cached copy would name the previous build after a
+    # rollout, which is the one thing a deploy check must not see.
+    location = /version.json {
+        access_log off;
+        add_header Cache-Control "no-store" always;
+    }
+
     # Cache static assets with content hashes
     location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2)$ {
         expires 1y;
