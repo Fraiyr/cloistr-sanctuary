@@ -1,7 +1,7 @@
 Status: DESIGN SIGNED
 Owner: cloistr-sanctuary
 Tier: none
-Signed-requirements: cloistr-orchestrator 2026-12-29 2abb36c55d656f59f76266b87bbd9fb4fd52918b439a215442e706f27baa210b
+Signed-requirements: cloistr-orchestrator 2026-12-29 5ba206020acbec62a551a3047eb0d45dbabc750096f2678cf328ba60c35ed0cb
 Signed-design: cloistr-orchestrator 2026-12-29 baee9287e1f49cdd26fc315dc5c82d73f0f30f215f74dedb441b2676eab95f86
 
 # Sanctuary core: tasks
