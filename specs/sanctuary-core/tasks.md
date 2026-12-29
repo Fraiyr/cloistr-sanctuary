@@ -88,4 +88,13 @@ Signed in with the shared test account. Results per requirement:
   Blocked: operator approval of the wording (cloistr-orchestrator is showing it).
 - [ ] T7. Privacy and Terms pages (SN-L1).
   Blocked: operator approval of the text (SANCTUARY-27).
-- [ ] T8. Each item re-checked on the live site after deploy.
+- [x] T8 (for T1 to T5b). Re-checked on the live site after !104 deployed.
+  Evidence, cloistr.xyz 2026-12-29, master 3face72: signed out at 390 and
+  1400 px, no sideways scroll, no tap target in <main> under 44 px, six cards
+  one column / three to a row; og:url https://cloistr.xyz/, og:image
+  https://cloistr.xyz/og-image.png answers 200 image/png 1200x630,
+  twitter:card summary_large_image; /robots.txt 200 text/plain; no console
+  errors. Signed in (test account, 390 px, measured after "Welcome back"):
+  View profile 44 px, workspace cards 68 px, featured Space 156 px.
+- [ ] T8 for T6 (wording, !105 and draft !106).
+  Blocked: !105 not merged yet; !106 waits on the operator.
