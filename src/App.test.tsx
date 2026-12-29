@@ -125,6 +125,29 @@ describe('signed-out landing page', () => {
   })
 })
 
+describe('someone who has never heard of Nostr', () => {
+  const before = (a: Node, b: Node) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
+
+  it('SN-N1 explains Nostr in plain words above the service cards', async () => {
+    await renderApp()
+    const intro = screen.getByText(/Nostr is an open network/)
+    expect(intro.textContent).toMatch(/key that you hold/)
+    expect(before(intro, screen.getByRole('heading', { level: 3, name: 'Identity' }))).toBe(true)
+  })
+
+  it('SN-N2 offers account creation before the service cards', async () => {
+    await renderApp()
+    const button = screen.getByRole('link', { name: 'Create your free account' })
+    expect(button.getAttribute('href')).toBe(`${FULL.services.me}/register`)
+    expect(before(button, screen.getByRole('heading', { level: 3, name: 'Identity' }))).toBe(true)
+  })
+
+  it('SN-N3 card and feature text uses no unexplained protocol terms', async () => {
+    const { container } = await renderApp()
+    expect(container.textContent).not.toMatch(/NIP-\d|Blossom|inbox\/outbox/i)
+  })
+})
+
 describe('signed-in dashboard', () => {
   const PUBKEY = 'a'.repeat(8) + 'b'.repeat(48) + 'c'.repeat(8)
 
