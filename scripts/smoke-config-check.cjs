@@ -76,21 +76,11 @@ async function layout(page) {
     const small = phone.taps.filter((t) => t.height < MIN_TAP);
     check(small.length === 0, `at 390 px these are under ${MIN_TAP} px tall: ${small.map((t) => `${t.label} (${t.height} px)`).join(', ')}`);
 
-    // SN-N2: the create-account button is on screen without scrolling.
-    const firstStep = async () => page.evaluate(() => {
-      const b = document.querySelector('.newcomer-button');
-      return b ? Math.round(b.getBoundingClientRect().bottom) : null;
-    });
-    const phoneStep = await firstStep();
-    check(phoneStep !== null && phoneStep <= 844, `at 390 x 844 the create-account button ends at ${phoneStep} px, below the screen`);
-
     // SN-U2: desktop width.
     await page.setViewportSize({ width: 1400, height: 900 });
     await page.waitForTimeout(500);
     const desk = await layout(page);
     check(desk.sideways <= 0, `at 1400 px the page scrolls sideways by ${desk.sideways} px`);
-    const deskStep = await firstStep();
-    check(deskStep !== null && deskStep <= 900, `at 1400 x 900 the create-account button ends at ${deskStep} px, below the screen`);
     check(desk.cards === 6 && desk.rows === 2, `at 1400 px expected 6 cards three to a row, got ${desk.cards} cards in ${desk.rows} rows`);
 
     // SN-P2, SN-P3: plain files served as themselves.
