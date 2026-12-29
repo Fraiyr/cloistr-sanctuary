@@ -39,7 +39,11 @@ Signed in with the shared test account. Results per requirement:
 | SN-U3 | FAIL | Measured heights at 390 px: Relay Copy 30 px (sanctuary). Shared header and footer (@cloistr/ui): logo link 26, Apps 36, Sign In 39, footer Privacy / Terms / Source 22 |
 | SN-N4 note | (for cloistr-ui) | The dialog offers two different sign-up paths, "Create an account" and "Get started at signer.cloistr.xyz", while the page's own button goes to Identity sign-up. Three doors for a newcomer |
 
-Rows still to add from the signed-in walk: SN-D1, SN-D2, SN-U4, SN-U5.
+| SN-D1 | PASS | Signed in (test account), 390 and 1400 px: "Welcome back", key shown as cbba4bcf…d5145c31, View profile to me.cloistr.xyz, featured Space, workspace Tasks / Pages / Stash / Email / Vault / Identity all linked; no sideways scroll; no console errors |
+| SN-D2 | PASS | Sampled every 250 ms after load: blank, then "Signing you in securely…", then the dashboard. The signed-out page never appeared |
+| SN-U3 (signed in) | FAIL | "View profile" 41 px tall (sanctuary; fixed in T3) |
+| SN-U4 | PASS | Loading, signed out, signed in and not-configured each render differently (walk, and component tests SN-D2 / SN-C2) |
+| SN-U5 | NOT CHECKED | Only the default theme was walked |
 
 ## Tasks
 
@@ -52,7 +56,9 @@ Rows still to add from the signed-in walk: SN-D1, SN-D2, SN-U4, SN-U5.
   Evidence: `scripts/smoke-config-check.cjs` on the published image (latest,
   staging values): "/robots.txt answered 200 as text/html". On the built image
   with this change: PASS, Content-Type text/plain.
-- [x] T3. Copy button 44 px (SN-U3).
+- [x] T3. Copy button and View profile link 44 px (SN-U3). View profile is on
+  the signed-in page, which the pipeline check cannot reach; it is re-checked
+  live in T8.
   Evidence: same check, published image: "Copy (30 px)" under 44. Built image:
   PASS.
 - [x] T4. Layout checks at 390 and 1400 px in `scripts/smoke-config-check.cjs`

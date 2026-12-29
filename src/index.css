@@ -288,6 +288,10 @@ a:hover {
 
 .dashboard-profile-link {
   flex-shrink: 0;
+  /* 44 px target size (specs/sanctuary-core SN-U3); it measured 41. */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0.5rem 1rem;
   border: 1px solid var(--cloistr-border);
   border-radius: var(--cloistr-radius-lg);
