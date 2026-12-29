@@ -215,6 +215,7 @@ describe('index.html link preview', () => {
     expect(meta('og:description')).toBe(meta('description'))
     expect(meta('twitter:title')).toBe(doc.title)
     expect(meta('twitter:description')).toBe(meta('description'))
+    expect(meta('og:image:alt')).toBe(meta('description'))
   })
 
   it('SN-O2 the preview image is a 1200 by 630 PNG in public/', () => {
