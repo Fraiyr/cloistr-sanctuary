@@ -6,5 +6,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['src/**/*.test.tsx', 'scripts/**/*.test.mjs'],
+    // Loaded through vite so src/openPage.test.tsx can have two copies.
+    server: { deps: { inline: [/@cloistr\//] } },
   },
 })
