@@ -6,27 +6,25 @@ WORKDIR /app
 # Install git (needed for git dependencies) and pnpm
 RUN apk add --no-cache git && corepack enable && corepack prepare pnpm@10.29.3 --activate
 
-# Copy package files
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
-
-# Install dependencies
-RUN pnpm install --frozen-lockfile || pnpm install
-
 # Copy source
 COPY . .
 
 # Build identity for /version.json (@cloistr/vite-config buildVersionPlugin).
 # The kaniko template passes the CI_* values as build-args. CI=true makes the
 # build refuse to finish when it cannot name its commit, as a CI job would;
-# declared after the install because it also changes how pnpm installs.
+# it also changes how pnpm installs, so the install below runs without it.
 # A local `docker build` without them: pass --build-arg CI= to build anyway.
 ARG CI=true
 ARG CI_COMMIT_SHA
 ARG CI_COMMIT_REF_NAME
 ARG CI_PIPELINE_ID
 
-# Build
-RUN pnpm build
+# Build. One RUN on purpose: the CI builder (kaniko) stores a copy of what every RUN
+# leaves behind, also in stages that are thrown away. So install, build and delete
+# the packages in the same RUN.
+RUN { env -u CI pnpm install --frozen-lockfile || env -u CI pnpm install; } && \
+    pnpm build && \
+    rm -rf "$(pnpm store path)" node_modules
 
 # Production stage
 FROM nginxinc/nginx-unprivileged:alpine
