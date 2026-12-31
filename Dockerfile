@@ -22,9 +22,16 @@ ARG CI_PIPELINE_ID
 # Build. One RUN on purpose: the CI builder (kaniko) stores a copy of what every RUN
 # leaves behind, also in stages that are thrown away. So install, build and delete
 # the packages in the same RUN.
-RUN { env -u CI pnpm install --frozen-lockfile || env -u CI pnpm install; } && \
+# /builds on purpose: in CI that folder is mounted from outside the image, and in
+# the cluster it is held in memory. The CI builder (kaniko) does not copy mounted
+# folders, and the packages never touch the slow disk (one Pages install took
+# 19 seconds there against 5 to 12 minutes). Elsewhere it is an ordinary folder.
+RUN W=/builds/.image-build && rm -rf $W && mkdir -p $W && cp -a . $W && cd $W && \
+    export npm_config_store_dir=$W/.store && \
+    { env -u CI pnpm install --frozen-lockfile || env -u CI pnpm install; } && \
     pnpm build && \
-    rm -rf "$(pnpm store path)" node_modules
+    cp -a dist /app/dist && \
+    cd /app && rm -rf $W
 
 # Production stage
 FROM nginxinc/nginx-unprivileged:alpine
