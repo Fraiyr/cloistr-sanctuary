@@ -1,8 +1,28 @@
+# What a request leaves in the log: the route, never the real path, the query,
+# an internet address, the previous page or the browser
+# (scripts/test-log-less.sh searches the whole output for them).
+map $request_uri $route {
+    default                                        /:other;
+    ~^/(\?|$)                                      /;
+    ~^/assets/                                     /assets/:file;
+    "~^(?<known>/(privacy|terms|index\.html|robots\.txt|og-image\.png|favicon\.(ico|svg)|apple-touch-icon\.png))(\?|$)"  $known;
+}
+map $request_method $known_method {
+    default                                        OTHER;
+    "~^(?<method>GET|HEAD|POST|OPTIONS)$"          $method;
+}
+log_format less '$time_iso8601 method=$known_method route=$route status=$status bytes=$body_bytes_sent seconds=$request_time';
+
 server {
     listen 8080;
     server_name _;
     root /usr/share/nginx/html;
     index index.html;
+
+    access_log /dev/stdout less;
+    # An error line always carries the address and the whole request, and its
+    # format cannot be changed. Only faults of the server itself are kept.
+    error_log /dev/stderr crit;
 
     # Gzip compression
     gzip on;
